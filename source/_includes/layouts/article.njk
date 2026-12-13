@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+ogType: article
+---
+{#
+	Article: a written post (race summaries, how-tos, educational pieces).
+	The Markdown body is the article; use ## for section headings (the title is the h1).
+
+	Front matter:
+	  title         Article title (required)
+	  date          YYYY-MM-DD (required). Future dates stay hidden on the live site until that day.
+	  description   One or two sentences for search results, social previews and the article index (required)
+	  image         Optional lead photo, e.g. /images/articles/2024-06-22-race-night.jpg
+	  alt           What the lead photo shows (required if image is set)
+	  caption       Optional caption shown under the lead photo
+	  tags          Topic tags, e.g. [race-summary, big-o-speedway] (optional)
+	  draft         true to keep it off the live site (optional)
+#}
+{% if image %}{% set leadExif = image | photoExif %}{% endif %}
+
+<article class="article-post">
+	<header class="post-header text-center">
+		<p class="post-kicker"><a href="/articles/">Articles</a></p>
+		<h1 class="post-title">{{ title }}</h1>
+		<p class="post-meta">
+			By Michael Heliker
+			<span aria-hidden="true"> · </span>
+			<time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+			<span aria-hidden="true"> · </span>
+			{{ content | readingTime }}
+		</p>
+	</header>
+
+	{% if image %}
+	<figure class="article-lead">
+		<img src="{{ image }}"
+			alt="{{ alt }}"
+			{% if leadExif.width and leadExif.height %}width="{{ leadExif.width }}" height="{{ leadExif.height }}"{% endif %}
+			fetchpriority="high"
+			decoding="async">
+		{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+	</figure>
+	{% endif %}
+
+	<div class="article-body">
+		{{ content | safe }}
+
+		<footer class="article-footer">
+			{% include "source/_includes/site-components/post-tags.njk" %}
+		</footer>
+
+		{% set navCollection = collections.articles %}
+		{% set navLabel = "articles" %}
+		{% include "source/_includes/site-components/post-nav.njk" %}
+	</div>
+</article>

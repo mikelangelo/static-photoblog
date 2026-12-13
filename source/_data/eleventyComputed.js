@@ -19,29 +19,39 @@ https://saneef.com/tutorials/hiding-posts-with-future-dates-in-eleventy/
 require('dotenv').config();
 
 
-// Calculates if the date is in the future or not
-function isPageFromFuture({date}) {
-	if(process.env.ENVIRONMENT === "production" && date.getTime() > Date.now()) {
+// Netlify sets NETLIFY=true on its builds, so production rules apply there even
+// though the committed .env file says ENVIRONMENT=local.
+const isProduction = process.env.ENVIRONMENT === "production" || process.env.NETLIFY === "true";
+
+// Hide a page from the production site if it is dated in the future
+// (scheduled posts) or marked `draft: true` in its front matter.
+// Both still show up when running the site locally.
+function isHidden(data) {
+	if (!isProduction) {
+		return false;
+	}
+
+	if (data.draft === true) {
 		return true;
 	}
 
-	return false;
+	return data.page.date.getTime() > Date.now();
 }
 
 
 // Run when 11ty processes each page
 module.exports = {
 	permalink: (data) => {
-		const { permalink, page } = data;
-		if (isPageFromFuture(page)) {
+		const { permalink } = data;
+		if (isHidden(data)) {
 			return false;
 		}
 
 		return permalink;
 	},
 	eleventyExcludeFromCollections: (data) => {
-		const { eleventyExcludeFromCollections, page } = data;
-		if (isPageFromFuture(page)) {
+		const { eleventyExcludeFromCollections } = data;
+		if (isHidden(data)) {
 			return true;
 		}
 

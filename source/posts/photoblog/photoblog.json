@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/photoblog-post.njk",
+  "tags": ["photoblog"],
+  "permalink": "/photoblog/{{ page.fileSlug }}/"
+}

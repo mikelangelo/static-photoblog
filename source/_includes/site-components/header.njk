@@ -16,10 +16,13 @@
 
         <ul class="navbar-nav mb-2 mb-md-0">
           <li class="nav-item">
-            <a class="nav-link" aria-current="page" href="/">Home</a>
+            <a class="nav-link" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/about/">About</a>
+            <a class="nav-link" href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/photoblog/"{% if page.url and page.url.startsWith("/photoblog/") %} aria-current="page"{% endif %}>Photoblog</a>
           </li>
 
 {# ------ PORTFOLIO LINKS ------- #}

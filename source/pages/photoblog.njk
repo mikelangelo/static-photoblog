@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: "Photoblog"
+description: "A daily photo from Mikelangelo Photography: motorsports, equestrian and everyday moments from North Texas, with the story and camera settings behind each shot."
+pagination:
+  data: collections.photoblog
+  size: 24
+  reverse: true
+  alias: photos
+permalink: "/photoblog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<div class="container">
+	<header class="post-header text-center">
+		<h1 class="post-title">Photoblog</h1>
+		<p class="lead">A photo a day, with the story and settings behind it.</p>
+	</header>
+
+	<ul class="photoblog-grid list-unstyled">
+		{% for post in photos %}
+		<li>
+			<a href="{{ post.url }}" class="photoblog-card">
+				<img src="{{ post.data.image }}" alt="" loading="lazy" decoding="async">
+				<span class="photoblog-card-title">{{ post.data.title }}</span>
+				<time class="photoblog-card-date" datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+			</a>
+		</li>
+		{% endfor %}
+	</ul>
+
+	{% if pagination.href.previous or pagination.href.next %}
+	<nav class="post-nav" aria-label="Photoblog pages">
+		<div class="post-nav-prev">{% if pagination.href.previous %}<a href="{{ pagination.href.previous }}" rel="prev">Newer photos</a>{% endif %}</div>
+		<div class="post-nav-next">{% if pagination.href.next %}<a href="{{ pagination.href.next }}" rel="next">Older photos</a>{% endif %}</div>
+	</nav>
+	{% endif %}
+</div>

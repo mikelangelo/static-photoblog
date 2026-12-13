@@ -1,0 +1,71 @@
+---
+layout: layouts/base.njk
+ogType: article
+---
+{#
+	Photoblog post: one full-width photo, an "About this photo" description
+	(the Markdown body of the post), and camera details read from the photo's EXIF.
+
+	Front matter:
+	  title        Post title (required)
+	  date         YYYY-MM-DD (required). Future dates stay hidden on the live site until that day.
+	  image        Path to the photo, e.g. /images/photoblog/2024-06-22-my-photo.jpg (required)
+	  alt          What the photo shows, for screen readers and search engines (required)
+	  description  One or two sentences for search results, social previews and the photoblog index
+	  location     Where it was taken (optional)
+	  tags         Topic tags, e.g. [sprint-cars, big-o-speedway] (optional)
+	  draft        true to keep it off the live site (optional)
+#}
+{% set exif = image | photoExif %}
+
+<article class="photoblog-post">
+	<header class="post-header text-center">
+		<p class="post-kicker"><a href="/photoblog/">Photoblog</a></p>
+		<h1 class="post-title">{{ title }}</h1>
+		<p class="post-meta">
+			<time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+			{% if location %}<span aria-hidden="true"> · </span><span>{{ location }}</span>{% endif %}
+		</p>
+	</header>
+
+	<figure class="photoblog-figure">
+		<img src="{{ image }}"
+			alt="{{ alt }}"
+			{% if exif.width and exif.height %}width="{{ exif.width }}" height="{{ exif.height }}"{% endif %}
+			fetchpriority="high"
+			decoding="async">
+	</figure>
+
+	<div class="container post-body">
+		<div class="row g-5">
+			<section class="col-lg-8" aria-labelledby="about-photo-heading">
+				<h2 id="about-photo-heading" class="h4">About this photo</h2>
+				<div class="post-content">
+					{{ content | safe }}
+				</div>
+				{% include "source/_includes/site-components/post-tags.njk" %}
+			</section>
+
+			{% if exif.camera or exif.lens or exif.aperture or exif.shutterSpeed or exif.iso %}
+			<aside class="col-lg-4" aria-labelledby="exif-heading">
+				<div class="exif-panel">
+					<h2 id="exif-heading" class="h4">Camera details</h2>
+					<dl class="exif-list">
+						{% if exif.camera %}<div><dt>Camera</dt><dd>{{ exif.camera }}</dd></div>{% endif %}
+						{% if exif.lens %}<div><dt>Lens</dt><dd>{{ exif.lens }}</dd></div>{% endif %}
+						{% if exif.focalLength %}<div><dt>Focal length</dt><dd>{{ exif.focalLength }}</dd></div>{% endif %}
+						{% if exif.aperture %}<div><dt>Aperture</dt><dd>{{ exif.aperture }}</dd></div>{% endif %}
+						{% if exif.shutterSpeed %}<div><dt>Shutter speed</dt><dd>{{ exif.shutterSpeed }}</dd></div>{% endif %}
+						{% if exif.iso %}<div><dt>ISO</dt><dd>{{ exif.iso }}</dd></div>{% endif %}
+						{% if exif.captured %}<div><dt>Captured</dt><dd>{{ exif.captured }}</dd></div>{% endif %}
+					</dl>
+				</div>
+			</aside>
+			{% endif %}
+		</div>
+
+		{% set navCollection = collections.photoblog %}
+		{% set navLabel = "photoblog posts" %}
+		{% include "source/_includes/site-components/post-nav.njk" %}
+	</div>
+</article>

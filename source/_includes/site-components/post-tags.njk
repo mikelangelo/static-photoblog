@@ -1,0 +1,9 @@
+{# Lists a post's topic tags (internal tags like "posts" and "photoblog" are skipped) #}
+{% set postTopicTags = tags | topicTags %}
+{% if postTopicTags.length %}
+<ul class="post-tags list-inline" aria-label="Tags">
+	{% for tag in postTopicTags %}
+	<li class="list-inline-item"><a href="/tags/{{ tag }}/" class="post-tag">#{{ tag }}</a></li>
+	{% endfor %}
+</ul>
+{% endif %}

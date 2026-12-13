@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+title: "Articles"
+description: "Race summaries, photography tips and stories from the track by Mikelangelo Photography."
+pagination:
+  data: collections.articles
+  size: 20
+  reverse: true
+  alias: articles
+permalink: "/articles/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<div class="container article-index">
+	<header class="post-header text-center">
+		<h1 class="post-title">Articles</h1>
+		<p class="lead">Race summaries, tips and stories from the track.</p>
+	</header>
+
+	{% if articles.length %}
+	<ul class="list-unstyled">
+		{% for post in articles %}
+		<li class="article-summary">
+			<h2 class="h4"><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+			<p class="post-meta"><time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time></p>
+			{% if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
+		</li>
+		{% endfor %}
+	</ul>
+	{% else %}
+	<p class="text-center">No articles yet. Check back soon.</p>
+	{% endif %}
+
+	{% if pagination.href.previous or pagination.href.next %}
+	<nav class="post-nav" aria-label="Article pages">
+		<div class="post-nav-prev">{% if pagination.href.previous %}<a href="{{ pagination.href.previous }}" rel="prev">Newer articles</a>{% endif %}</div>
+		<div class="post-nav-next">{% if pagination.href.next %}<a href="{{ pagination.href.next }}" rel="next">Older articles</a>{% endif %}</div>
+	</nav>
+	{% endif %}
+</div>

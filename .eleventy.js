@@ -19,7 +19,6 @@ module.exports = function(eleventyConfig) {
 	eleventyConfig.addPlugin(pluginSyntaxHighlight);
 	eleventyConfig.addPlugin(pluginNavigation);
 	eleventyConfig.setDataDeepMerge(true);
-	eleventyConfig.addLayoutAlias("post", "source/layouts/post.njk");
 
 
 	eleventyConfig.addFilter("readableDate", dateObj => {
@@ -46,32 +45,23 @@ module.exports = function(eleventyConfig) {
 	});
 
 
+	// Internal tags that group content but shouldn't get their own /tags/ page.
+	// Keep in sync with the `filter` list in source/pages/tags.njk.
+	const internalTags = ["all", "nav", "post", "posts", "photoblog", "articles"];
+	const topicTags = (tags) => (tags || []).filter(tag => !internalTags.includes(tag));
+
+	// A post's tags without the internal ones, for display
+	eleventyConfig.addFilter("topicTags", topicTags);
+
 	eleventyConfig.addCollection("tagList", function(collection) {
 		let tagSet = new Set();
 		collection.getAll().forEach(function(item) {
-			if( "tags" in item.data ) {
-				let tags = item.data.tags;
-
-				tags = tags.filter(function(item) {
-					switch(item) {
-						// this list should match the `filter` list in tags.njk
-						case "all":
-						case "nav":
-						case "post":
-						case "posts":
-							return false;
-					}
-
-					return true;
-				});
-
-				for (const tag of tags) {
-					tagSet.add(tag);
-				}
+			// Skip drafts and scheduled posts hidden from the live site
+			if (item.data.eleventyExcludeFromCollections) { return; }
+			for (const tag of topicTags(item.data.tags)) {
+				tagSet.add(tag);
 			}
 		});
-
-		// returning an array in addCollection works in Eleventy 0.5.3
 		return [...tagSet];
 	});
 
@@ -100,6 +90,13 @@ module.exports = function(eleventyConfig) {
 	});
 
 
+	// Estimated reading time for an article, e.g. "4 min read"
+	eleventyConfig.addFilter("readingTime", function(html) {
+		const words = String(html || "").replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+		return Math.max(1, Math.round(words / 225)) + " min read";
+	});
+
+
 	// Returns the current year
 	eleventyConfig.addShortcode("dateYear", function() {
 		/* {% dateYear %} */
@@ -107,40 +104,58 @@ module.exports = function(eleventyConfig) {
 	});
 
 
-	// Returns the EXIF data for images in posts.
-	eleventyConfig.addNunjucksAsyncFilter("filterExifData", async function(image, callback) {
-		/* {% getExifData "/path/to/image" %} */
-		// const exifData = await ExifReader.load(image);
-		const exifData = await ExifReader.load("source/images/20050415204325_img_0880.jpg");
-		// console.log(JSON.stringify(exifData));
-		let exifTags = {
-				camera: exifData?.Model?.value ? exifData?.Model?.value : "--",
-				shutterSpd: exifData?.ExposureTime?.value ? exifData?.ExposureTime?.value : "--",
-				fStop: exifData?.FNumber?.value ? exifData?.FNumber?.value : "--",
-				iso: exifData?.ISOSpeedRatings?.description ? exifData?.ISOSpeedRatings?.description : "--",
-				flash: exifData?.Flash?.value?.Fired?.value ? exifData?.Flash?.value?.Fired?.value : "--",
-				focalLength: exifData?.FocalLength?.value ? exifData?.FocalLength?.value : "--",
-				lens: exifData?.Lens?.value ? exifData?.Lens?.value : "--"
-			}
-		// console.log(exifTags);
-		// console.log(JSON.stringify(exifTags));
-		callback(null, exifTags);
-	});
-
-	// FILTERS FOR PHOTODATA
-	eleventyConfig.addFilter("formatFStop", function(fStop){
-		let array = fStop.split("/");
-		let cleanedData = array.map(item => Number(item));
-		let calculatedValue = cleanedData[0] / cleanedData[1];
-		calculatedValue = Math.round(calculatedValue * 100) / 100;
-		// console.log(calculatedValue);
-		if (isNaN(calculatedValue)){
-			// console.log("1");
-			return "--";
-		}else{
-			// console.log("2");
-			return "f/" + calculatedValue;
+	// Reads EXIF data from a site image for the photoblog layout.
+	// Usage: {% set exif = "/images/photoblog/my-photo.jpg" | photoExif %}
+	// Takes the image's public path (as used in src) and reads the file from source/.
+	// Missing fields come back as null so the template can skip them.
+	const exifCache = new Map();
+	eleventyConfig.addNunjucksAsyncFilter("photoExif", async function(imagePath, callback) {
+		if (exifCache.has(imagePath)) {
+			return callback(null, exifCache.get(imagePath));
 		}
+
+		const result = {
+			camera: null, lens: null, focalLength: null, aperture: null,
+			shutterSpeed: null, iso: null, captured: null, width: null, height: null
+		};
+
+		try {
+			const filePath = "source" + imagePath;
+			const tags = await ExifReader.load(filePath);
+			const text = (name) => {
+				const value = tags[name] && tags[name].description;
+				return value === undefined || value === null || value === "" ? null : String(value).trim();
+			};
+
+			// Avoid "Canon Canon EOS R6m2" when the model already includes the make
+			const make = text("Make");
+			const model = text("Model");
+			result.camera = model && make && !model.startsWith(make) ? `${make} ${model}` : (model || make);
+
+			result.lens = text("LensModel") || text("Lens");
+			result.focalLength = text("FocalLength");
+			result.aperture = text("FNumber");
+			result.shutterSpeed = text("ExposureTime") ? text("ExposureTime") + "s" : null;
+			result.iso = text("ISOSpeedRatings");
+
+			// "2024:06:22 19:54:21" -> Date for display
+			const original = text("DateTimeOriginal");
+			if (original) {
+				const parsed = DateTime.fromFormat(original, "yyyy:MM:dd HH:mm:ss");
+				if (parsed.isValid) {
+					result.captured = parsed.toFormat("LLLL d, yyyy 'at' h:mm a");
+				}
+			}
+
+			// Pixel dimensions from the JPEG itself, used for width/height attributes
+			result.width = tags["Image Width"] ? tags["Image Width"].value : null;
+			result.height = tags["Image Height"] ? tags["Image Height"].value : null;
+		} catch (err) {
+			console.warn(`[photoExif] Could not read EXIF for ${imagePath}: ${err.message}`);
+		}
+
+		exifCache.set(imagePath, result);
+		callback(null, result);
 	});
 
 
@@ -231,9 +246,8 @@ module.exports = function(eleventyConfig) {
 		breaks: true,
 		linkify: true
 	}).use(markdownItAnchor, {
-		permalink: true,
-		permalinkClass: "direct-link",
-		permalinkSymbol: "#"
+		// Adds id="..." to headings so sections can be linked to, without visible "#" links
+		permalink: false
 	});
 	eleventyConfig.setLibrary("md", markdownLibrary);
 
@@ -263,7 +277,7 @@ module.exports = function(eleventyConfig) {
 		],
 
 
-		markdownTemplateEngine: "liquid",
+		markdownTemplateEngine: "njk",
 		htmlTemplateEngine: "njk",
 		dataTemplateEngine: "njk",
 

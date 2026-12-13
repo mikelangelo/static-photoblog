@@ -1,0 +1,23 @@
+{# Previous / next links within one collection. Set `navCollection` and `navLabel` before including. #}
+{%- set previousPost = navCollection | getPreviousCollectionItem(page) %}
+{%- set nextPost = navCollection | getNextCollectionItem(page) %}
+{% if previousPost or nextPost %}
+<nav class="post-nav" aria-label="More {{ navLabel }}">
+	<div class="post-nav-prev">
+		{% if previousPost %}
+		<a href="{{ previousPost.url }}" rel="prev">
+			<span class="post-nav-label">Previous</span>
+			{{ previousPost.data.title }}
+		</a>
+		{% endif %}
+	</div>
+	<div class="post-nav-next">
+		{% if nextPost %}
+		<a href="{{ nextPost.url }}" rel="next">
+			<span class="post-nav-label">Next</span>
+			{{ nextPost.data.title }}
+		</a>
+		{% endif %}
+	</div>
+</nav>
+{% endif %}

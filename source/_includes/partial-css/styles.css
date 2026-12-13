@@ -93,31 +93,6 @@ img{
 	display: block;
 }
 
-.postTitle{
-	padding: 2rem 0;
-	margin: 2rem auto;
-	width: 75vw;
-	max-width: 1024px;
-	text-align: center;
-}
-.postTitle span{
-	font-size: 13pt;
-	color: var(--med-gray-text);
-	font-style: italic;
-}
-
-.featuredImage{
-	width: 100%;
-	max-width: 1024px;
-	margin-left: auto;
-	margin-right: auto;
-	text-align: center;
-}
-
-.featuredImage img{
-	width: 100%;
-	max-width: 1024px;
-}
 .homeGallery .imgCard img.socialNav{
 	width: 44px;
 }
@@ -153,13 +128,6 @@ img{
 	margin: 0 1.5rem 1.5rem 1.5rem;
 }
 
-.summary,
-.description{
-	padding: .5rem 0;
-	margin: .5rem auto;
-	width: 75vw;
-	max-width: 1024px;
-}
 
 header{
 	padding: 0;
@@ -214,4 +182,215 @@ link:hover,
 .nav-item.social .nav-link{
 	font-size: 1.75rem;
 	line-height: 1;
+}
+
+.nav-link[aria-current="page"]{
+	color: var(--ada-orange);
+}
+
+/* ---------- Posts: shared ---------- */
+
+.post-header{
+	padding: 1.5rem 0 2rem;
+}
+.post-kicker{
+	margin-bottom: .25rem;
+	text-transform: uppercase;
+	letter-spacing: .1em;
+	font-size: .875rem;
+}
+.post-kicker a{
+	color: var(--ada-orange);
+	text-decoration: none;
+}
+.post-kicker a:hover,
+.post-kicker a:focus-visible{
+	text-decoration: underline;
+}
+.post-title{
+	margin-bottom: .5rem;
+}
+.post-meta{
+	color: var(--med-gray-text);
+	margin-bottom: 0;
+}
+
+.post-tags{
+	margin-top: 1.5rem;
+}
+.post-tag{
+	color: var(--ada-orange);
+}
+
+.post-nav{
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 3rem 0 1rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--light-gray);
+}
+.post-nav-next{
+	text-align: right;
+	margin-left: auto;
+}
+.post-nav a{
+	color: var(--dark-gray-text);
+	text-decoration: none;
+}
+.post-nav a:hover,
+.post-nav a:focus-visible{
+	color: var(--ada-orange);
+	text-decoration: underline;
+}
+.post-nav-label{
+	display: block;
+	font-size: .8125rem;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	color: var(--med-gray-text);
+}
+
+/* ---------- Photoblog post ---------- */
+
+.photoblog-figure{
+	margin: 0 0 2.5rem;
+}
+.photoblog-figure img{
+	display: block;
+	width: 100%;
+	height: auto;
+	/* Keep tall photos from running off the screen */
+	max-height: 90vh;
+	object-fit: contain;
+	background-color: var(--primary-warm-gray);
+}
+
+.post-content{
+	font-size: 1.125rem;
+	line-height: 1.7;
+}
+
+.exif-panel{
+	background-color: var(--lightest-warm-gray);
+	border: 1px solid var(--light-gray);
+	border-radius: 10px;
+	padding: 1.25rem 1.5rem;
+}
+.exif-list{
+	margin: 0;
+}
+.exif-list div{
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: .5rem 0;
+	border-bottom: 1px solid var(--light-gray);
+}
+.exif-list div:last-child{
+	border-bottom: 0;
+}
+.exif-list dt{
+	font-weight: normal;
+	color: var(--med-gray-text);
+}
+.exif-list dd{
+	margin: 0;
+	text-align: right;
+	color: var(--dark-gray-text);
+}
+
+/* ---------- Photoblog index ---------- */
+
+.photoblog-grid{
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 1.5rem;
+}
+.photoblog-card{
+	display: block;
+	color: var(--dark-gray-text);
+	text-decoration: none;
+}
+.photoblog-card img{
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	border-radius: 6px;
+	margin-bottom: .5rem;
+}
+.photoblog-card-title{
+	display: block;
+	font-weight: bold;
+}
+.photoblog-card-date{
+	font-size: .875rem;
+	color: var(--med-gray-text);
+}
+.photoblog-card:hover .photoblog-card-title,
+.photoblog-card:focus-visible .photoblog-card-title{
+	color: var(--ada-orange);
+	text-decoration: underline;
+}
+
+/* ---------- Article ---------- */
+
+.article-lead{
+	max-width: 1100px;
+	margin: 0 auto 2.5rem;
+}
+.article-lead img{
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.article-lead figcaption,
+.article-body figcaption{
+	margin-top: .5rem;
+	font-size: .9rem;
+	color: var(--med-gray-text);
+	text-align: center;
+}
+
+/* Comfortable reading width */
+.article-body{
+	max-width: 70ch;
+	margin: 0 auto;
+	font-size: 1.125rem;
+	line-height: 1.75;
+}
+.article-body h2{
+	margin-top: 2.5rem;
+}
+.article-body h3{
+	margin-top: 2rem;
+}
+.article-body img{
+	max-width: 100%;
+	height: auto;
+	margin: 1rem 0;
+}
+.article-body blockquote{
+	margin: 2rem 0;
+	padding-left: 1.25rem;
+	border-left: 4px solid var(--ada-orange);
+	font-style: italic;
+	color: var(--dark-gray-text);
+}
+.article-footer{
+	margin-top: 2.5rem;
+}
+
+.article-summary{
+	max-width: 70ch;
+	margin: 0 auto 2rem;
+}
+.article-summary h2 a{
+	color: var(--dark-gray-text);
+	text-decoration: none;
+}
+.article-summary h2 a:hover,
+.article-summary h2 a:focus-visible{
+	color: var(--ada-orange);
+	text-decoration: underline;
 }
