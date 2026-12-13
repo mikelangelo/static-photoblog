@@ -1,3 +1,40 @@
-<footer class="text-center mt-4 mb-4">
-	© {% dateYear %} Mikelangelo Photography
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer-grid">
+			<div>
+				<p class="site-footer-brand">Mikelangelo Photography</p>
+				<p>Dirt track and motorsports photography in North Texas.</p>
+				<p><a href="mailto:mike@mikelangelo.com"><i class="bi bi-envelope" aria-hidden="true"></i>mike@mikelangelo.com</a></p>
+			</div>
+
+			<nav aria-labelledby="footer-explore">
+				<h2 id="footer-explore" class="site-footer-heading">Explore</h2>
+				<ul>
+					<li><a href="/">Home</a></li>
+					<li><a href="/photoblog/">Photoblog</a></li>
+					{% if collections.articles and collections.articles.length %}<li><a href="/articles/">Articles</a></li>{% endif %}
+					<li><a href="/about/">About</a></li>
+					<li><a href="/connect/">Contact</a></li>
+				</ul>
+			</nav>
+
+			<nav aria-labelledby="footer-galleries">
+				<h2 id="footer-galleries" class="site-footer-heading">Race galleries</h2>
+				<ul>
+					<li><a href="https://mikelangelo.client-gallery.com/category/motor-sports">Motorsports <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+					<li><a href="https://mikelangelo.client-gallery.com/category/rc">RC Racing <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+				</ul>
+			</nav>
+
+			<div>
+				<h2 class="site-footer-heading">Follow</h2>
+				<ul>
+					<li><a href="https://www.facebook.com/mikelangelophotography"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a></li>
+					<li><a href="https://www.instagram.com/mikelangelo27/"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<p class="site-footer-legal">© {% dateYear %} Mikelangelo Photography. All photos © Michael Heliker.</p>
+	</div>
 </footer>

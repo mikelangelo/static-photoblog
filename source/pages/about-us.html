@@ -1,101 +1,289 @@
 ---
 layout: layouts/base.njk
-title: "About Mikelangelo Photography"
-description: "Motorsports and equestrian photographer focused on capturing effort, emotion, and motion. Known for calm, reliable presence in fast-paced environments and images that feel as real as the moment itself."
+title: "About | Dirt Track Racing Photographer in North Texas"
+description: "Michael Heliker shoots dirt track racing across North Texas: race night galleries, driver portraits and hero cards, prints, and composite art for racers, families and sponsors."
 permalink: /about/
+pageStyles: about.css
 ---
+{#
+	About page.
+	Anything wrapped in <span class="ph">…</span> is placeholder copy (prices, turnaround
+	times, testimonials). It shows with a yellow highlight so it's easy to spot: replace the
+	text and remove the span before deploying.
+#}
 
-<div class="container">
-	<h1 class="mb-4">About Mikelangelo Photography</h1>
+{% set galleryUrl = "https://mikelangelo.client-gallery.com/category/motor-sports" %}
+{% set email = "mike@mikelangelo.com" %}
 
-	<div class="row g-4">
+<div class="about-page">
 
-		<div class="col-md-6">
-			<p class="intro h3"><em><strong>Capturing the intensity, speed, and emotion of motorsports and equestrian competition across North Texas.</strong></em></p>
-			<p class="intro">I'm Michael Heliker, a photographer with a background in art, design, and storytelling. I specialize in capturing the decisive moments that competitors and families want to remember, from dirt track battles to quiet moments behind the scenes.</p>
+	{# ---------- Hero ---------- #}
+	<section class="about-hero" aria-labelledby="about-title">
+		<img class="about-hero-img"
+			src="/images/homepage/jan26/20240622_20240622_BigO_1920.jpg"
+			alt=""
+			width="1600" height="690"
+			fetchpriority="high" decoding="async">
+		<div class="about-hero-content">
+			<p class="about-kicker">Dirt track photography · North Texas</p>
+			<h1 id="about-title">I shoot the moments you raced for.</h1>
+			<p class="about-hero-lead">I'm Michael Heliker. On race nights you'll find me trackside in the hi-vis vest, shooting every class from mini sprints to late models, and putting the photos online so you can relive the night.</p>
+			<div class="about-hero-actions">
+				<a class="btn btn-about-primary btn-lg" href="{{ galleryUrl }}">Find your race photos</a>
+				<a class="btn btn-about-outline btn-lg" href="#hero-cards">Book a driver portrait</a>
+			</div>
 		</div>
-		<div class="col-md-6">
-			 <div class="card">
-					<img src="/images/MeByMikeF.jpg" alt="Michael at Rocket Raceway Park" class="card-img-top">
-					<div class="card-body"><p class="card-text">Photo by <a href="https://www.facebook.com/mike.frieri">Mike Frieri</a></p></div>
-				</div>
+	</section>
+
+	{# ---------- Tracks + quick facts ---------- #}
+	<section class="about-tracks" aria-labelledby="tracks-heading">
+		<div class="container">
+			<h2 id="tracks-heading" class="about-tracks-heading">Trackside at</h2>
+			<ul class="about-track-list">
+				<li>Rocket Raceway Park</li>
+				<li>Kennedale Speedway</li>
+				<li>Hunt County Speedway</li>
+				<li>Boyd Raceway</li>
+				<li>Xtreme Raceway Park</li>
+				<li>Big O Speedway</li>
+			</ul>
+			<dl class="about-stats">
+				<div><dt>Years behind the camera</dt><dd>10+</dd></div>
+				<div><dt>North Texas tracks</dt><dd>5</dd></div>
+				<div><dt>Race photos delivered</dt><dd><span class="ph">XX,000+</span></dd></div>
+				<div><dt>Galleries online in</dt><dd><span class="ph">48 hrs</span></dd></div>
+			</dl>
 		</div>
-		<hr>
-			<div class="col-md-6">
-				<div class="card">
-					<img src="/images/michaelHeliker-avatar.jpg" alt="Michael Heliker">
-				</div>
-			</div>
+	</section>
 
-		<div class="col-md-6">
-			<h2 class="h3">What I Focus On <span class="silly">(see what I did there... "focus"... teehee)</span></h2>
+	{# ---------- Services ---------- #}
+	<section class="about-section container" aria-labelledby="services-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">What I offer</p>
+			<h2 id="services-heading">Photos for racers, families and sponsors</h2>
+			<p class="about-section-lead">Whether you need one shot for your wall or a season's worth for your sponsors, here's how I can help.</p>
+		</header>
 
-			<p>I started photography in the 1900s — back when film, darkrooms, and patience were required. What began as a way to support my fine art studies quickly turned into an obsession with one thing: capturing moments that only exist once.</p>
-
-			<p>Today, I photograph motorsports, equestrian events, and real-world action with the same goal I had back then — to preserve effort, emotion, and motion exactly as they felt in the moment.</p>
-
-			<div class="callout">
-				<p>I look for the moments most people miss:</p>
-				<ul>
-					<li>The <em>breath</em> before judge's whistle blows</li>
-					<li>The focus before the green flag drops</li>
-					<li>The split second of exhaustion, pride, or relief</li>
-				</ul>
-			</div>
-
-			</div>
-
-				<hr>
-
-
-			<div class="col-md-6">
-
-				<h2 class="h3">How I Serve My Clients</h2>
-				<!-- <p>You can expect:</p> -->
-				<ul>
-					<li>Calm and reliable presence in fast-paced environments</li>
-					<li>Focus on authentic moments, not just staged shots</li>
-					<li>Clear communication and zero ego</li>
-					<li>Positive energy, especially on long days</li>
-					<li>Fast turnaround and consistent results</li>
-					<!-- <li>A photographer who cares about your outcome as much as you do</li> -->
-					<li>Images that <em>feel</em> like the moment — not a reenactment of it</li>
-				</ul>
-				<h2 class="h3">Tracks &amp; Events Shot</h2>
+		<div class="service-grid">
+			<article class="service-card">
+				<img src="/images/homepage/jan26/20240113_20240113_BigOSpeedway_9073.jpg" alt="Blue number 00 dirt late model racing through a turn at Big O Speedway" width="1280" height="853" loading="lazy" decoding="async">
+				<div class="service-card-body">
+					<h3>Race night galleries</h3>
+					<p>I shoot hot laps, heats and features for every class, then post galleries to my online store, sorted by race night.</p>
 					<ul>
-						<li>Big O Speedway</li>
-						<li>Rocket Raceway Park</li>
-						<li>Kennedale Speedway</li>
-						<li>Hunt County Speedway</li>
-						<li>Xtreme Raceway Park</li>
+						<li>Digital downloads, sized for social or print</li>
+						<li>Prints ordered straight from the gallery</li>
+						<li>Free to share with photo credit</li>
 					</ul>
-
-				<div class="callout">
-					<p class="h4 p-4 mb-2"><em>Photography is a service, not just a product.</em></p>
+					<p class="service-price">Downloads from <span class="ph">$XX</span></p>
+					<a class="service-link" href="{{ galleryUrl }}">Browse race galleries <span aria-hidden="true">→</span></a>
 				</div>
-				<h2 class="h3">Behind the Camera</h2>
+			</article>
 
-				<ul>
-					<li>Based in North Texas</li>
-					<li>Photographer for 10+ Years</li>
-					<li>Background in art & design</li>
-					<li>Father of two boys</li>
-					<li>RC racing enthusiast</li>
-				</ul>
-
-			</div>
-			<div class="col-md-6">
-
-				<div class="card">
-					<img src="/images/MeatRocket-calmon.jpg" alt="Michael at Rocket Raceway Park" class="card-img-top">
-					<div class="card-body"><p class="card-text">Photo by <a href="https://www.facebook.com/profile.php?id=61558488503093">Calmon Media</a></p></div>
+			<article class="service-card">
+				<img src="/images/homepage/jan26/20240622_20240622_BigO_0926.jpg" alt="A driver in a helmet sits in the cockpit of a blue race car, framed by the roll cage" width="1280" height="853" loading="lazy" decoding="async">
+				<div class="service-card-body">
+					<h3>Driver portraits &amp; hero cards</h3>
+					<p>A quick portrait session in the pits before hot laps, designed into hero cards with your number, car and sponsors, ready to sign for fans.</p>
+					<ul>
+						<li><span class="ph">15-minute</span> pit-side session</li>
+						<li>Custom card design with your sponsors</li>
+						<li>Printed cards plus digital files for social</li>
+					</ul>
+					<p class="service-price">Packages from <span class="ph">$XXX</span></p>
+					<a class="service-link" href="#hero-cards">How hero cards work <span aria-hidden="true">→</span></a>
 				</div>
+			</article>
 
-				<!-- <h3 class="intro">Let’s make something worth remembering.</h3> -->
+			<article class="service-card">
+				<img src="/images/homepage/jan26/20240622_20240622_BigO_4211-Enhanced-NR.jpg" alt="Black and white photo of three winged sprint cars racing under the lights at Big O Speedway" width="1280" height="965" loading="lazy" decoding="async">
+				<div class="service-card-body">
+					<h3>Prints &amp; wall art</h3>
+					<p>Your best moment, printed for the shop, the trailer or the living room wall. Professionally printed and shipped to your door.</p>
+					<ul>
+						<li>Photo prints from <span class="ph">5×7 to 24×36</span></li>
+						<li>Canvas, metal and framed options</li>
+						<li>Ordered from any race gallery</li>
+					</ul>
+					<p class="service-price">Prints from <span class="ph">$XX</span></p>
+					<a class="service-link" href="{{ galleryUrl }}">Shop prints <span aria-hidden="true">→</span></a>
+				</div>
+			</article>
 
-				<p class="intro text-center">Find me on <a href="https://www.facebook.com/mikelangelophotography" target="_blank">Facebook</a>, <a href="https://www.instagram.com/mikelangelo27/" target="_blank">Instagram</a> or via <a href="mailto:mike@mikelangelo.com">mike@mikelangelo.com</a></p>
-			</div>
-			<hr>
+			<article class="service-card">
+				<img src="/images/homepage/jan26/20240622_20240622_BigO_3677-Enhanced-NR.jpg" alt="Dramatic close-up of a black number 13 dirt modified with glowing exhaust" width="1280" height="659" loading="lazy" decoding="async">
+				<div class="service-card-body">
+					<h3>Composite art</h3>
+					<p>One piece that tells the whole story: multiple shots, your car, your number and your season, combined into a custom poster or banner.</p>
+					<ul>
+						<li>Championship and season-recap pieces</li>
+						<li>Built from your race photos</li>
+						<li>Print-ready poster and banner sizes</li>
+					</ul>
+					<p class="service-price">Custom pieces from <span class="ph">$XXX</span></p>
+					<a class="service-link" href="mailto:{{ email }}?subject=Composite%20art">Ask about a custom piece <span aria-hidden="true">→</span></a>
+				</div>
+			</article>
 		</div>
-	</div>
-<!-- end container -->
+
+		<aside class="about-callout-band" aria-labelledby="partners-heading">
+			<div>
+				<h3 id="partners-heading">Tracks, teams &amp; sponsors</h3>
+				<p>Need photos for promotion, sponsor reports or social media? I offer <span class="ph">season coverage and usage packages</span> for tracks, race teams and businesses that back them.</p>
+			</div>
+			<a class="btn btn-about-dark" href="mailto:{{ email }}?subject=Team%20or%20sponsor%20photography">Let's talk</a>
+		</aside>
+	</section>
+
+	{# ---------- Hero cards feature ---------- #}
+	<section id="hero-cards" class="about-feature" aria-labelledby="hero-cards-heading">
+		<div class="container about-feature-inner">
+			<div class="hero-card-mock" aria-hidden="true">
+				<div class="hero-card">
+					<img src="/images/homepage/jan26/20240622_20240622_BigO_0926.jpg" alt="" width="1280" height="853" loading="lazy" decoding="async">
+					<span class="hero-card-number">00</span>
+					<div class="hero-card-footer">
+						<span class="hero-card-name">Driver Name</span>
+						<span class="hero-card-class">Late Model · Big O Speedway</span>
+						<span class="hero-card-sponsors">Sponsor · Sponsor · Sponsor</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="about-feature-copy">
+				<p class="about-kicker">Driver portraits</p>
+				<h2 id="hero-cards-heading">Hero cards that make the kids line up at your car</h2>
+				<p>Hero cards are the autograph cards drivers hand out at the fence. I'll take your portrait at the track, design the card with your number, car and sponsors, and deliver printed cards ready to sign.</p>
+				<ol class="about-steps">
+					<li><strong>Book a race night.</strong> Pick a night you're already racing. No extra trip needed.</li>
+					<li><strong>Quick pit-side shoot.</strong> About <span class="ph">15 minutes</span> before hot laps: you, your car, your crew.</li>
+					<li><strong>Design &amp; proof.</strong> You approve the layout and sponsor logos before anything prints.</li>
+					<li><strong>Cards delivered.</strong> <span class="ph">100</span> printed cards plus digital files, in about <span class="ph">2 weeks</span>.</li>
+				</ol>
+				<a class="btn btn-about-primary" href="mailto:{{ email }}?subject=Hero%20card%20session">Book a hero card session</a>
+			</div>
+		</div>
+	</section>
+
+	{# ---------- Finding your photos ---------- #}
+	<section class="about-section container" aria-labelledby="how-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">Race night galleries</p>
+			<h2 id="how-heading">Finding your photos is easy</h2>
+		</header>
+		<ol class="how-steps">
+			<li>
+				<span class="how-step-number" aria-hidden="true">1</span>
+				<h3>You race</h3>
+				<p>I shoot every class from hot laps to the feature, and I'm always happy to grab a shot of your crew or family in the pits.</p>
+			</li>
+			<li>
+				<span class="how-step-number" aria-hidden="true">2</span>
+				<h3>Galleries go live</h3>
+				<p>Within <span class="ph">48 hours</span>, the night's photos are online, sorted by track and date. I'll post on Facebook when they're up.</p>
+			</li>
+			<li>
+				<span class="how-step-number" aria-hidden="true">3</span>
+				<h3>Download or print</h3>
+				<p>Find your car, then grab digital downloads or order prints right from the gallery.</p>
+			</li>
+		</ol>
+		<p class="text-center"><a class="btn btn-about-primary" href="{{ galleryUrl }}">Browse race galleries</a></p>
+	</section>
+
+	{# ---------- About Mike ---------- #}
+	<section class="about-story" aria-labelledby="story-heading">
+		<div class="container about-story-inner">
+			<figure class="about-story-photo">
+				<img src="/images/MeatRocket-calmon.jpg" alt="Michael Heliker in a hi-vis vest with his camera, watching the race with fans at Rocket Raceway Park" width="2048" height="1365" loading="lazy" decoding="async">
+				<figcaption>At Rocket Raceway Park. Photo by <a href="https://www.facebook.com/profile.php?id=61558488503093">Calmon Media</a></figcaption>
+			</figure>
+			<div class="about-story-copy">
+				<p class="about-kicker">Behind the camera</p>
+				<h2 id="story-heading">The guy in the vest</h2>
+				<p>I started photography in the 1900s, back when film, darkrooms and patience were required. What began as a way to support my fine art studies turned into an obsession with one thing: capturing moments that only exist once.</p>
+				<p>Dirt track racing is full of those moments. The breath before the green flag drops. The slide that almost goes wrong. The kid on the fence holding a hero card. The look on a driver's face after their first win. I look for the moments most people miss, and I deliver images that <em>feel</em> like the night, not a reenactment of it.</p>
+				<p>I'm based in North Texas, a dad of two boys, and an RC racing enthusiast myself. If you see me at the track, come say hi.</p>
+				<blockquote class="about-quote">Photography is a service, not just a product.</blockquote>
+			</div>
+		</div>
+	</section>
+
+	{# ---------- How I work ---------- #}
+	<section class="about-section container" aria-labelledby="values-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">How I work</p>
+			<h2 id="values-heading">What you can count on</h2>
+		</header>
+		<ul class="values-grid">
+			<li><i class="bi bi-shield-check" aria-hidden="true"></i><h3>Calm &amp; safe trackside</h3><p>I know where to stand, follow track rules, and stay out of the way of officials and crews.</p></li>
+			<li><i class="bi bi-camera" aria-hidden="true"></i><h3>Real moments</h3><p>Authentic action and emotion, not just staged shots.</p></li>
+			<li><i class="bi bi-lightning-charge" aria-hidden="true"></i><h3>Fast turnaround</h3><p>Galleries online quickly, while the night is still fresh.</p></li>
+			<li><i class="bi bi-chat-dots" aria-hidden="true"></i><h3>Clear communication</h3><p>Zero ego, straight answers, and positive energy, especially on long nights.</p></li>
+		</ul>
+	</section>
+
+	{# ---------- Testimonials (placeholders) ---------- #}
+	<section class="about-section about-testimonials container" aria-labelledby="testimonials-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">From the pits</p>
+			<h2 id="testimonials-heading">What racers say</h2>
+		</header>
+		<div class="testimonial-grid">
+			<figure class="testimonial">
+				<blockquote><span class="ph">"Placeholder: a short quote from a driver about the photos, the hero cards, or working with Mike at the track."</span></blockquote>
+				<figcaption><span class="ph">Driver Name</span>, <span class="ph">#XX Factory Stock</span></figcaption>
+			</figure>
+			<figure class="testimonial">
+				<blockquote><span class="ph">"Placeholder: a quote from a racing parent or family member about seeing their racer's photos."</span></blockquote>
+				<figcaption><span class="ph">Parent Name</span>, <span class="ph">Mini Sprint family</span></figcaption>
+			</figure>
+			<figure class="testimonial">
+				<blockquote><span class="ph">"Placeholder: a quote from a sponsor, team owner or track promoter."</span></blockquote>
+				<figcaption><span class="ph">Name</span>, <span class="ph">Team or Business</span></figcaption>
+			</figure>
+		</div>
+	</section>
+
+	{# ---------- FAQ ---------- #}
+	<section class="about-section container about-faq" aria-labelledby="faq-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">Questions</p>
+			<h2 id="faq-heading">Frequently asked</h2>
+		</header>
+		<details>
+			<summary>How do I find photos of my car?</summary>
+			<p>Galleries are organized by track and race date. Open the night you raced and look for your car. Photos usually go up within <span class="ph">48 hours</span>, and I post on <a href="https://www.facebook.com/mikelangelophotography">Facebook</a> when they're live.</p>
+		</details>
+		<details>
+			<summary>Can I post my photos on social media?</summary>
+			<p>Yes! Purchased downloads are yours to share. Please tag <a href="https://www.instagram.com/mikelangelo27/">@mikelangelo27</a> on Instagram or <a href="https://www.facebook.com/mikelangelophotography">Mikelangelo Photography</a> on Facebook. Please don't screenshot or crop the watermark off gallery previews.</p>
+		</details>
+		<details>
+			<summary>Can my sponsors use the photos?</summary>
+			<p>Personal downloads are for personal use. If a sponsor or business wants to use photos in advertising or on their products, <a href="mailto:{{ email }}?subject=Sponsor%20photo%20use">email me</a> about <span class="ph">commercial usage licensing</span>. It's affordable and keeps everything above board.</p>
+		</details>
+		<details>
+			<summary>Do you shoot every class?</summary>
+			<p>I try to! I cover hot laps, heats and features across the night's classes. If you want to make sure I get your car, message me before the race and tell me your number and class.</p>
+		</details>
+		<details>
+			<summary>Can I book you for a specific race or event?</summary>
+			<p>Yes. Beyond regular race nights, I'm available for <span class="ph">special events, team days, car unveilings and equestrian competitions</span>. <a href="mailto:{{ email }}">Email me</a> with the date and location.</p>
+		</details>
+	</section>
+
+	{# ---------- Closing CTA ---------- #}
+	<section class="about-cta" aria-labelledby="cta-heading">
+		<div class="container">
+			<h2 id="cta-heading">See you at the track.</h2>
+			<p>Questions, bookings or a photo you're looking for? Get in touch.</p>
+			<div class="about-cta-actions">
+				<a class="btn btn-about-primary btn-lg" href="mailto:{{ email }}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ email }}</a>
+				<a class="btn btn-about-outline btn-lg" href="https://www.facebook.com/mikelangelophotography"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</a>
+				<a class="btn btn-about-outline btn-lg" href="https://www.instagram.com/mikelangelo27/"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</a>
+			</div>
+		</div>
+	</section>
+
+</div>

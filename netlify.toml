@@ -1,3 +1,9 @@
 [build]
   publish = "_site"
   command = "DEBUG=* eleventy"
+
+# Old About page address, now merged into /about/
+[[redirects]]
+  from = "/about-me/"
+  to = "/about/"
+  status = 301

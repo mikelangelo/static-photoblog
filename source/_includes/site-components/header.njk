@@ -1,91 +1,55 @@
-<header class="container-fluid mb-4 mb-4">
+{% set raceGalleryUrl = "https://mikelangelo.client-gallery.com/category/motor-sports" %}
+{# Which section the current page is in, for aria-current #}
+{% set currentUrl = page.url or "" %}
 
-   	<div class="row">
-	<nav class="navbar navbar-expand-md">
-    <div class="container">
+<a class="skip-link" href="#main-content">Skip to content</a>
 
-      <a class="navbar-brand" href="/"><img src="/images/logos/mikelangeloLogo.svg" alt = "{{ metadata.title }}" class="headerLogo image-fluid" /></a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon">
-			<i class="bi-list nav-icon" aria-hidden="true"></i>
-		</span>
-      </button>
-
-      <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
-
-        <ul class="navbar-nav mb-2 mb-md-0">
-          <li class="nav-item">
-            <a class="nav-link" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/photoblog/"{% if page.url and page.url.startsWith("/photoblog/") %} aria-current="page"{% endif %}>Photoblog</a>
-          </li>
-
-{# ------ PORTFOLIO LINKS ------- #}
-		  {# <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Portfolio
-          </a>
-          <ul class="dropdown-menu">
-			<li class="dropdown-item">
-            	<a class="nav-item nav-link" href="/portfolio/motorsports">Motorsports</a>
-          	</li>
-			<li><hr class="dropdown-divider"></li>
-			<li class="dropdown-item">
-            	<a class="nav-item nav-link" href="/portfolio/rc">RC Racing</a>
-          	</li>
-			<li><hr class="dropdown-divider"></li>
-		  	<li class="dropdown-item">
-            	<a class="nav-link" href="/portfolio/equestrian">Equestrian</a>
-          	</li>
-			<li><hr class="dropdown-divider"></li>
-		  	<li class="dropdown-item">
-            	<a class="nav-link" href="/portfolio/pets">Pets</a>
-          	</li>
-			<li><hr class="dropdown-divider"></li>
-		  	<li class="dropdown-item">
-            	<a class="nav-link" href="/portfolio/personal">Personal Work</a>
-          </li>
-          </ul>
-        </li> #}
-{# ------ GALLERY LINKS ------- #}
-		  <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Galleries
-          </a>
-          <ul class="dropdown-menu">
-			<li class="dropdown-item">
-            	<a class="nav-item nav-link" href="https://mikelangelo.client-gallery.com/category/motor-sports">Motorsports <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
-          	</li>
-			<li class="dropdown-item">
-            	<a class="nav-item nav-link" href="https://mikelangelo.client-gallery.com/category/rc">RC Racing <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
-          	</li>
-			{# <li><hr class="dropdown-divider"></li> #}
-		  	{# <li class="dropdown-item">
-            	<a class="nav-link link-body-emphasis" href="#">Equestrian</a>
-          	</li> #}
-
-          </ul>
-        </li>
-		<li class="nav-item social">
-			<a href="https://www.facebook.com/mikelangelophotography" target="_blank" class="nav-link" aria-label="Mikelangelo Photography on Facebook (opens in a new tab)">
-				<i class="bi-facebook icon-ig" aria-hidden="true"></i>
+<header class="site-header mb-4">
+	<nav class="navbar navbar-expand-lg" aria-label="Main">
+		<div class="container">
+			<a class="navbar-brand" href="/">
+				<img src="/images/logos/mikelangeloLogo.svg" alt="{{ metadata.title }}: home" class="headerLogo" width="242" height="44">
 			</a>
-		  </li>
-	    <li class="nav-item social">
-			<a href="https://www.instagram.com/mikelangelo27/" target="_blank" class="nav-link" aria-label="Mikelangelo Photography on Instagram (opens in a new tab)">
-				<i class="bi-instagram icon-fb" aria-hidden="true"></i>
-			</a>
-		</li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-	</div>
-</header><!-- end container -->
 
+			{# Always-visible shortcut to buy photos on phones #}
+			<a class="btn btn-nav-cta btn-sm d-lg-none me-2" href="{{ raceGalleryUrl }}" aria-label="Photos: find your race photos">Photos</a>
 
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Menu">
+				<span class="navbar-toggler-icon"><i class="bi bi-list nav-icon" aria-hidden="true"></i></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="navbarCollapse">
+				<ul class="navbar-nav ms-auto align-items-lg-center">
+					<li class="nav-item">
+						<a class="nav-link" href="/"{% if currentUrl == "/" %} aria-current="page"{% endif %}>Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="/photoblog/"{% if currentUrl.startsWith("/photoblog/") %} aria-current="page"{% endif %}>Photoblog</a>
+					</li>
+					{% if collections.articles and collections.articles.length %}
+					<li class="nav-item">
+						<a class="nav-link" href="/articles/"{% if currentUrl.startsWith("/articles/") %} aria-current="page"{% endif %}>Articles</a>
+					</li>
+					{% endif %}
+					<li class="nav-item">
+						<a class="nav-link" href="/about/"{% if currentUrl == "/about/" %} aria-current="page"{% endif %}>About</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="/connect/"{% if currentUrl == "/connect/" %} aria-current="page"{% endif %}>Contact</a>
+					</li>
+					<li class="nav-item nav-cta-item ms-lg-3">
+						<a class="btn btn-nav-cta" href="{{ raceGalleryUrl }}">
+							Find Your Race Photos <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+						</a>
+					</li>
+				</ul>
+
+				{# Social links live in the footer on desktop; shown at the bottom of the mobile menu #}
+				<div class="nav-social d-lg-none">
+					<a href="https://www.facebook.com/mikelangelophotography"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</a>
+					<a href="https://www.instagram.com/mikelangelo27/"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</a>
+				</div>
+			</div>
+		</div>
+	</nav>
+</header>
