@@ -1,1 +1,8 @@
 README.md
+# Copied as-is via addPassthroughCopy; don't also render them as templates
+source/pages/racemap
+source/pages/weekends
+# Only used via {% include %}; not standalone pages
+source/pages/page-components
+# Empty leftover admin page
+source/admin
