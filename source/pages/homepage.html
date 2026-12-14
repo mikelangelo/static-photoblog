@@ -1,61 +1,233 @@
 ---
 layout: layouts/base.njk
-title: "Mikelangelo Photography"
-description: "Motorsports and equestrian photographer focused on capturing effort, emotion, and motion. Known for calm, reliable presence in fast-paced environments and images that feel as real as the moment itself."
+title: "Dirt Track Racing Photographer in North Texas"
+description: "Dirt track racing photography by Michael Heliker. Race night galleries, driver portraits and hero cards, prints and composite art from Big O Speedway, Rocket Raceway Park and tracks across North Texas."
 permalink: /
-homeSummary: "Mikelangelo Photography"
+pageStyles:
+  - about.css
+  - home.css
 ---
+{#
+	Homepage. Reuses the About page's section styles (about.css) plus home.css.
+	Anything in <span class="ph">…</span> is placeholder copy to replace before deploying.
+#}
 
-<div class="container-fluid">
-	<h1 class="visually-hidden">Mikelangelo Photography: Motorsports and Equestrian Photographer in North Texas</h1>
-	<div class="row homeGallery">
-		<div class="col imgCard gx-2 mb-2 d-md-none">
-			<div class="h2 text-center">
-				<a href="https://www.facebook.com/mikelangelophotography" target="_blank" class="">
-					<img src="/images/Facebook_Logo_Primary.png"  class="socialNav" alt="Mikelangelo Photography on Facebook" />
-				</a>
-				<a href="https://www.instagram.com/mikelangelo27/" target="_blank" class="">
-					 <img src="/images/Instagram_Glyph_Gradient.svg" class="socialNav" alt="Mikelangelo Photography on Instagram" />
-				</a>
+{% set galleryUrl = "https://mikelangelo.client-gallery.com/category/motor-sports" %}
+{% set email = metadata.email %}
+
+<div class="about-page home-page">
+
+	{# ---------- Hero ---------- #}
+	<section class="about-hero home-hero" aria-labelledby="home-title">
+		<img class="about-hero-img"
+			src="/images/homepage/jan26/20240622_20240622_BigO_1920.jpg"
+			alt=""
+			width="1600" height="690"
+			fetchpriority="high" decoding="async">
+		<div class="about-hero-content">
+			<p class="about-kicker">Mikelangelo Photography · North Texas</p>
+			<h1 id="home-title">Dirt track racing, shot like it feels.</h1>
+			<p class="about-hero-lead">Sprint cars, late models, modifieds and everything in between, photographed trackside across North Texas. Find your race photos, book a hero card shoot, or put your best moment on the wall.</p>
+			<div class="about-hero-actions">
+				<a class="btn btn-about-primary btn-lg" href="{{ galleryUrl }}" target="gallery">Find your race photos</a>
+				<a class="btn btn-about-outline btn-lg" href="/about/#services">What I offer</a>
+			</div>
+			<p class="home-latest"><span class="home-latest-dot" aria-hidden="true"></span> Latest gallery: <span class="ph">Rocket Raceway Park · November 07</span></p>
+		</div>
+	</section>
+
+	{# ---------- Tracks ---------- #}
+	<section class="about-tracks" aria-labelledby="tracks-heading">
+		<div class="container">
+			<h2 id="tracks-heading" class="about-tracks-heading">Trackside at</h2>
+			<ul class="about-track-list">
+				<li>Big O Speedway</li>
+				<li>Rocket Raceway Park</li>
+				<li>Kennedale Speedway</li>
+				<li>Hunt County Speedway</li>
+				<li>Boyd Raceway</li>
+				<li>Xtreme Raceway Park</li>
+			</ul>
+		</div>
+	</section>
+
+	{# ---------- Featured work ---------- #}
+	<section class="about-section container-xxl" aria-labelledby="work-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">Recent work</p>
+			<h2 id="work-heading">From the fence line to the pits</h2>
+			<p class="about-section-lead">The speed, the dirt and the people who make race night happen.</p>
+		</header>
+
+		<ul class="work-grid">
+			<li class="work-item work-item--feature">
+				<figure>
+					<img src="/images/homepage/jan26/20240622_20240622_BigO_4484.jpg" alt="Three winged sprint cars race side by side under the lights in front of the grandstand at Big O Speedway" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>Sprint cars · Big O Speedway</figcaption>
+				</figure>
+			</li>
+			<li class="work-item">
+				<figure>
+					<img src="/images/homepage/jan26/20240622_20240622_BigO_0926.jpg" alt="A driver in a helmet and visor sits strapped into the cockpit of a blue race car" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>Pre-race focus</figcaption>
+				</figure>
+			</li>
+			<li class="work-item">
+				<figure>
+					<img src="/images/homepage/jan26/20240622_20240622_BigO_0502.jpg" alt="A young boy in a cap peeks out of the window of a white race car" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>The next generation</figcaption>
+				</figure>
+			</li>
+			<li class="work-item">
+				<figure>
+					<img src="/images/homepage/jan26/20240622_20240622_BigO_2155.jpg" alt="Close-up of an orange winged sprint car digging into the dirt through a turn" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>Winged sprints</figcaption>
+				</figure>
+			</li>
+			<li class="work-item">
+				<figure>
+					<img src="/images/homepage/jan26/20240622_20240622_BigO_5484.jpg" alt="Two dirt modifieds, numbers 3 and 28, race side by side at night" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>Modifieds</figcaption>
+				</figure>
+			</li>
+			<li class="work-item work-item--wide">
+				<figure>
+					<img src="/images/homepage/jan26/20240628_20240629_Kam_JM_6808.jpg" alt="Excited young race fans cheer and wave from the stands" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>The fans</figcaption>
+				</figure>
+			</li>
+			<li class="work-item">
+				<figure>
+					<img src="/images/homepage/jan26/20240615_20240615_BigO_9366.jpg" alt="Green and black number 64 micro sprint with a purple wing on the dirt at night" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>Southern Wing Modified</figcaption>
+				</figure>
+			</li>
+			<li class="work-item">
+				<figure>
+					<img src="/images/homepage/jan26/20240113_20240113_BigOSpeedway_9073.jpg" alt="Blue number 00 dirt late model racing through a turn" width="1280" height="853" loading="lazy" decoding="async">
+					<figcaption>Late models</figcaption>
+				</figure>
+			</li>
+		</ul>
+
+		<p class="text-center mt-4">
+			<a class="btn btn-about-primary btn-lg" href="{{ galleryUrl }}">Browse all race galleries</a>
+		</p>
+	</section>
+
+	{# ---------- Services teaser ---------- #}
+	<section class="about-section container" aria-labelledby="offer-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">For racers, families &amp; sponsors</p>
+			<h2 id="offer-heading">More than a photo on the fence</h2>
+		</header>
+
+		<ul class="home-services">
+			<li>
+				<i class="bi bi-images" aria-hidden="true"></i>
+				<h3><a href="{{ galleryUrl }}">Race night galleries</a></h3>
+				<p>Every class, hot laps to the feature. Online within <span class="ph">48 hours</span> for download or print.</p>
+			</li>
+			<li>
+				<i class="bi bi-person-badge" aria-hidden="true"></i>
+				<h3><a href="/about/#hero-cards">Driver portraits &amp; hero cards</a></h3>
+				<p>Pit-side portraits designed into autograph cards with your number and sponsors.</p>
+			</li>
+			<li>
+				<i class="bi bi-easel" aria-hidden="true"></i>
+				<h3><a href="{{ galleryUrl }}">Prints &amp; wall art</a></h3>
+				<p>Photo prints, canvas and metal for the shop, the trailer or the living room.</p>
+			</li>
+			<li>
+				<i class="bi bi-layers" aria-hidden="true"></i>
+				<h3><a href="/about/#services">Composite art</a></h3>
+				<p>Your car, your number and your season, combined into one custom piece.</p>
+			</li>
+		</ul>
+	</section>
+
+	{# ---------- Meet Mike ---------- #}
+	<section class="about-story" aria-labelledby="meet-heading">
+		<div class="container about-story-inner">
+			<figure class="about-story-photo">
+				<img src="/images/MeByMikeF.jpg" alt="Michael Heliker in a hi-vis vest and wide-brim hat, photographing from the edge of the track" width="2048" height="1687" loading="lazy" decoding="async">
+				<figcaption>Photo by <a href="https://www.facebook.com/mike.frieri">Mike Frieri</a></figcaption>
+			</figure>
+			<div class="about-story-copy">
+				<p class="about-kicker">Meet the photographer</p>
+				<h2 id="meet-heading">The guy in the hi-vis vest</h2>
+				<p>I'm Michael Heliker, a North Texas photographer with a fine art background and more than ten years behind the camera. On race nights I'm trackside capturing the slide, the dust and the moments in between: the breath before the green flag, the kid on the fence, the look after a first win.</p>
+				<p>Calm, safe around the track, and fast with galleries, so you can relive the night while it's still fresh.</p>
+				<a class="btn btn-about-primary" href="/about/">More about me</a>
 			</div>
 		</div>
-		<div class="col-12 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240622_20240622_BigO_1920.jpg" alt="Sprint cars at Big O Speedway in the sunset.">
-		</div>
-		<div class="col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240622_20240622_BigO_0926.jpg" alt="Pure focus" class="h-100 object-fit-cover">
-		</div>
-		<div class="col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240622_20240622_BigO_0502.jpg" alt="This is family." class="h-100 object-fit-cover">
-		</div>
-		<div class="col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240330_20240330_BigO_3133.jpg" alt="Mini Sprint, A Class at Big O Speedway" class="h-100 object-fit-cover">
-		</div>
-		<div class="col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240302_20240302_BigO_9437.jpg" alt="Factory Stock at Big O Speedway" class="h-100 object-fit-cover">
-		</div>
+	</section>
 
-			<div class="col-12 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240622_20240622_BigO_4484.jpg" alt="Sprint cars at Big O Speedway in the sunset.">
+	{# ---------- Testimonial (placeholder) ---------- #}
+	{# Hidden until real testimonials are collected. Remove this comment wrapper to show it.
+	<section class="about-section container" aria-label="What racers say">
+		<figure class="home-quote">
+			<blockquote><span class="ph">"Placeholder: your strongest one or two sentences from a driver, parent or sponsor about Mike's photos."</span></blockquote>
+			<figcaption><span class="ph">Driver Name</span>, <span class="ph">#XX Late Model</span></figcaption>
+		</figure>
+	</section>
+	#}
+
+	{# ---------- Latest photoblog posts ---------- #}
+	{# Hidden until there are more posts. Remove this comment wrapper to show the latest photoblog posts.
+	{% set latestPhotos = collections.photoblog | reverse | head(3) %}
+	{% if latestPhotos.length %}
+	<section class="about-section container" aria-labelledby="photoblog-heading">
+		<header class="about-section-header">
+			<p class="about-kicker">Photoblog</p>
+			<h2 id="photoblog-heading">The latest photo of the day</h2>
+		</header>
+		<ul class="photoblog-grid list-unstyled">
+			{% for post in latestPhotos %}
+			<li>
+				<a href="{{ post.url }}" class="photoblog-card">
+					<img src="{{ post.data.image }}" alt="" loading="lazy" decoding="async">
+					<span class="photoblog-card-title">{{ post.data.title }}</span>
+					<time class="photoblog-card-date" datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+				</a>
+			</li>
+			{% endfor %}
+		</ul>
+		<p class="text-center mt-3"><a class="service-link" href="/photoblog/">See all photoblog posts <span aria-hidden="true">→</span></a></p>
+	</section>
+	{% endif %}
+	#}
+
+	{# ---------- Closing CTA ---------- #}
+	<section class="about-cta" aria-labelledby="cta-heading">
+		<div class="container">
+			<h2 id="cta-heading">Racing this weekend?</h2>
+			<p>Look for the hi-vis vest, or get in touch to book a hero card session.</p>
+			<div class="about-cta-actions">
+				<a class="btn btn-about-primary btn-lg" href="{{ galleryUrl }}" target="gallery">Find your race photos</a>
+				<a class="btn btn-about-outline btn-lg" href="{{ metadata.messengerUrl }}"><i class="bi bi-messenger" aria-hidden="true"></i> Message me on Facebook</a>
+			</div>
+			<p class="about-cta-email">Prefer email? {% include "source/_includes/site-components/contact-email.njk" %}</p>
 		</div>
-		<div class="col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240113_20240113_BigOSpeedway_9922.jpg" alt="Crown Vics at Big O Speedway" class="h-100 object-fit-cover">
-		</div>
-		<div class="col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240113_20240113_BigOSpeedway_9073.jpg" alt="Late Model at Big O Speedway" class="h-100 object-fit-cover">
-		</div>
-		<div class="col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240113_20240113_BigOSpeedway_4592.jpg" alt="Factory Stock Races at Big O Speedway" class="h-100 object-fit-cover">
-		</div>
-		<div class="col-sm-12 col-md-6 imgCard gx-2 mb-2">
-			<img src="/images/homepage/jan26/20240112_20240113_BigOSpeedway_8444.jpg" alt="More Factory Stock at Big O Speedway" class="h-100 object-fit-cover">
-		</div>
-	</div>
+	</section>
+
 </div>
-<div class="container-fluid">
-<!-- <div class="row"> -->
-<!-- </div> -->
-<!-- test -->
 
-
-</div><!-- end container -->
+{# Structured data so search engines understand the business #}
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	"name": "Mikelangelo Photography",
+	"url": "{{ metadata.url }}/",
+	"image": "{{ metadata.url }}/images/homepage/jan26/20240622_20240622_BigO_1920.jpg",
+	"description": "Dirt track racing photography in North Texas: race night galleries, driver portraits and hero cards, prints and composite art.",
+	"email": "{{ email }}",
+	"areaServed": "North Texas",
+	"founder": { "@type": "Person", "name": "Michael Heliker" },
+	"sameAs": [
+		"https://www.facebook.com/mikelangelophotography",
+		"https://www.instagram.com/mikelangelo27/"
+	]
+}
+</script>

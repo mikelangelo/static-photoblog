@@ -12,7 +12,7 @@
 			</a>
 
 			{# Always-visible shortcut to buy photos on phones #}
-			<a class="btn btn-nav-cta btn-sm d-lg-none me-2" href="{{ raceGalleryUrl }}" aria-label="Photos: find your race photos">Photos</a>
+			<a class="btn btn-nav-cta btn-sm d-lg-none me-2" href="{{ raceGalleryUrl }}" aria-label="Photos: find your race photos" target="gallery">Photos</a>
 
 			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Menu">
 				<span class="navbar-toggler-icon"><i class="bi bi-list nav-icon" aria-hidden="true"></i></span>
@@ -23,6 +23,7 @@
 					<li class="nav-item">
 						<a class="nav-link" href="/"{% if currentUrl == "/" %} aria-current="page"{% endif %}>Home</a>
 					</li>
+					{# Hidden until there are more posts. Remove this comment wrapper to show Photoblog and Articles.
 					<li class="nav-item">
 						<a class="nav-link" href="/photoblog/"{% if currentUrl.startsWith("/photoblog/") %} aria-current="page"{% endif %}>Photoblog</a>
 					</li>
@@ -31,6 +32,7 @@
 						<a class="nav-link" href="/articles/"{% if currentUrl.startsWith("/articles/") %} aria-current="page"{% endif %}>Articles</a>
 					</li>
 					{% endif %}
+					#}
 					<li class="nav-item">
 						<a class="nav-link" href="/about/"{% if currentUrl == "/about/" %} aria-current="page"{% endif %}>About</a>
 					</li>
@@ -38,7 +40,7 @@
 						<a class="nav-link" href="/connect/"{% if currentUrl == "/connect/" %} aria-current="page"{% endif %}>Contact</a>
 					</li>
 					<li class="nav-item nav-cta-item ms-lg-3">
-						<a class="btn btn-nav-cta" href="{{ raceGalleryUrl }}">
+						<a class="btn btn-nav-cta" href="{{ raceGalleryUrl }}" target="gallery">
 							Find Your Race Photos <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
 						</a>
 					</li>

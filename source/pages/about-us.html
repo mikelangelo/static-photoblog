@@ -13,16 +13,16 @@ pageStyles: about.css
 #}
 
 {% set galleryUrl = "https://mikelangelo.client-gallery.com/category/motor-sports" %}
-{% set email = "mike@mikelangelo.com" %}
+{% set email = metadata.email %}
 
 <div class="about-page">
 
 	{# ---------- Hero ---------- #}
-	<section class="about-hero" aria-labelledby="about-title">
+	<section class="about-hero about-hero--text-right" aria-labelledby="about-title">
 		<img class="about-hero-img"
-			src="/images/homepage/jan26/20240622_20240622_BigO_1920.jpg"
+			src="/images/homepage/jan26/20240622_20240622_BigO_2311.jpg"
 			alt=""
-			width="1600" height="690"
+			width="1280" height="576"
 			fetchpriority="high" decoding="async">
 		<div class="about-hero-content">
 			<p class="about-kicker">Dirt track photography · North Texas</p>
@@ -43,21 +43,22 @@ pageStyles: about.css
 				<li>Rocket Raceway Park</li>
 				<li>Kennedale Speedway</li>
 				<li>Hunt County Speedway</li>
+				<li>Texas Motor Speedway</li>
+				<li>Big O Speedway</li>
 				<li>Boyd Raceway</li>
 				<li>Xtreme Raceway Park</li>
-				<li>Big O Speedway</li>
 			</ul>
 			<dl class="about-stats">
 				<div><dt>Years behind the camera</dt><dd>10+</dd></div>
-				<div><dt>North Texas tracks</dt><dd>5</dd></div>
-				<div><dt>Race photos delivered</dt><dd><span class="ph">XX,000+</span></dd></div>
-				<div><dt>Galleries online in</dt><dd><span class="ph">48 hrs</span></dd></div>
+				<div><dt>North Texas tracks and counting</dt><dd>7</dd></div>
+				<!-- <div><dt>Race photos delivered</dt><dd><span class="ph">XX,000+</span></dd></div> -->
+				<div><dt>Galleries online within</dt><dd><span class="ph">48 hrs</span></dd></div>
 			</dl>
 		</div>
 	</section>
 
 	{# ---------- Services ---------- #}
-	<section class="about-section container" aria-labelledby="services-heading">
+	<section id="services" class="about-section container" aria-labelledby="services-heading">
 		<header class="about-section-header">
 			<p class="about-kicker">What I offer</p>
 			<h2 id="services-heading">Photos for racers, families and sponsors</h2>
@@ -75,8 +76,8 @@ pageStyles: about.css
 						<li>Prints ordered straight from the gallery</li>
 						<li>Free to share with photo credit</li>
 					</ul>
-					<p class="service-price">Downloads from <span class="ph">$XX</span></p>
-					<a class="service-link" href="{{ galleryUrl }}">Browse race galleries <span aria-hidden="true">→</span></a>
+					<p class="service-price">Downloads from <span class="ph">$5</span></p>
+					<a class="service-link" href="{{ galleryUrl }}" target="gallery">Browse race galleries <span aria-hidden="true">→</span></a>
 				</div>
 			</article>
 
@@ -90,7 +91,7 @@ pageStyles: about.css
 						<li>Custom card design with your sponsors</li>
 						<li>Printed cards plus digital files for social</li>
 					</ul>
-					<p class="service-price">Packages from <span class="ph">$XXX</span></p>
+					<p class="service-price">Packages from <span class="ph">$150</span></p>
 					<a class="service-link" href="#hero-cards">How hero cards work <span aria-hidden="true">→</span></a>
 				</div>
 			</article>
@@ -101,12 +102,12 @@ pageStyles: about.css
 					<h3>Prints &amp; wall art</h3>
 					<p>Your best moment, printed for the shop, the trailer or the living room wall. Professionally printed and shipped to your door.</p>
 					<ul>
-						<li>Photo prints from <span class="ph">5×7 to 24×36</span></li>
-						<li>Canvas, metal and framed options</li>
+						<li>Photo prints from <span class="ph">4×6 to 24×36</span></li>
+						<li>Lustre, canvas, metallic and framed options</li>
 						<li>Ordered from any race gallery</li>
 					</ul>
-					<p class="service-price">Prints from <span class="ph">$XX</span></p>
-					<a class="service-link" href="{{ galleryUrl }}">Shop prints <span aria-hidden="true">→</span></a>
+					<p class="service-price">Prints from <span class="ph">$3</span></p>
+					<a class="service-link" href="{{ galleryUrl }}" target="gallery">Shop prints <span aria-hidden="true">→</span></a>
 				</div>
 			</article>
 
@@ -120,8 +121,8 @@ pageStyles: about.css
 						<li>Built from your race photos</li>
 						<li>Print-ready poster and banner sizes</li>
 					</ul>
-					<p class="service-price">Custom pieces from <span class="ph">$XXX</span></p>
-					<a class="service-link" href="mailto:{{ email }}?subject=Composite%20art">Ask about a custom piece <span aria-hidden="true">→</span></a>
+					<p class="service-price">Custom pieces from <span class="ph">$65</span></p>
+					<a class="service-link" href="{{ metadata.messengerUrl }}">Ask about a custom piece <span aria-hidden="true">→</span></a>
 				</div>
 			</article>
 		</div>
@@ -131,7 +132,7 @@ pageStyles: about.css
 				<h3 id="partners-heading">Tracks, teams &amp; sponsors</h3>
 				<p>Need photos for promotion, sponsor reports or social media? I offer <span class="ph">season coverage and usage packages</span> for tracks, race teams and businesses that back them.</p>
 			</div>
-			<a class="btn btn-about-dark" href="mailto:{{ email }}?subject=Team%20or%20sponsor%20photography">Let's talk</a>
+			<a class="btn btn-about-dark" href="{{ metadata.messengerUrl }}"><i class="bi bi-messenger" aria-hidden="true"></i> Let's talk on Messenger</a>
 		</aside>
 	</section>
 
@@ -160,7 +161,7 @@ pageStyles: about.css
 					<li><strong>Design &amp; proof.</strong> You approve the layout and sponsor logos before anything prints.</li>
 					<li><strong>Cards delivered.</strong> <span class="ph">100</span> printed cards plus digital files, in about <span class="ph">2 weeks</span>.</li>
 				</ol>
-				<a class="btn btn-about-primary" href="mailto:{{ email }}?subject=Hero%20card%20session">Book a hero card session</a>
+				<a class="btn btn-about-primary" href="{{ metadata.messengerUrl }}">Book a hero card session</a>
 			</div>
 		</div>
 	</section>
@@ -224,6 +225,7 @@ pageStyles: about.css
 	</section>
 
 	{# ---------- Testimonials (placeholders) ---------- #}
+	{# Hidden until real testimonials are collected. Remove this comment wrapper to show it.
 	<section class="about-section about-testimonials container" aria-labelledby="testimonials-heading">
 		<header class="about-section-header">
 			<p class="about-kicker">From the pits</p>
@@ -244,6 +246,7 @@ pageStyles: about.css
 			</figure>
 		</div>
 	</section>
+	#}
 
 	{# ---------- FAQ ---------- #}
 	<section class="about-section container about-faq" aria-labelledby="faq-heading">
@@ -261,7 +264,7 @@ pageStyles: about.css
 		</details>
 		<details>
 			<summary>Can my sponsors use the photos?</summary>
-			<p>Personal downloads are for personal use. If a sponsor or business wants to use photos in advertising or on their products, <a href="mailto:{{ email }}?subject=Sponsor%20photo%20use">email me</a> about <span class="ph">commercial usage licensing</span>. It's affordable and keeps everything above board.</p>
+			<p>Personal downloads are for personal use. If a sponsor or business wants to use photos in advertising or on their products, <a href="{{ metadata.messengerUrl }}">message me on Facebook</a> about <span class="ph">commercial usage licensing</span>. It's affordable and keeps everything above board.</p>
 		</details>
 		<details>
 			<summary>Do you shoot every class?</summary>
@@ -269,7 +272,7 @@ pageStyles: about.css
 		</details>
 		<details>
 			<summary>Can I book you for a specific race or event?</summary>
-			<p>Yes. Beyond regular race nights, I'm available for <span class="ph">special events, team days, car unveilings and equestrian competitions</span>. <a href="mailto:{{ email }}">Email me</a> with the date and location.</p>
+			<p>Yes. Beyond regular race nights, I'm available for <span class="ph">special events, team days, car unveilings and equestrian competitions</span>. <a href="{{ metadata.messengerUrl }}">Message me on Facebook</a> with the date and location, or email {{ email }}.</p>
 		</details>
 	</section>
 
@@ -279,10 +282,10 @@ pageStyles: about.css
 			<h2 id="cta-heading">See you at the track.</h2>
 			<p>Questions, bookings or a photo you're looking for? Get in touch.</p>
 			<div class="about-cta-actions">
-				<a class="btn btn-about-primary btn-lg" href="mailto:{{ email }}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ email }}</a>
-				<a class="btn btn-about-outline btn-lg" href="https://www.facebook.com/mikelangelophotography"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</a>
+				<a class="btn btn-about-primary btn-lg" href="{{ metadata.messengerUrl }}"><i class="bi bi-messenger" aria-hidden="true"></i> Message me on Facebook</a>
 				<a class="btn btn-about-outline btn-lg" href="https://www.instagram.com/mikelangelo27/"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</a>
 			</div>
+			<p class="about-cta-email">Prefer email? {% include "source/_includes/site-components/contact-email.njk" %}</p>
 		</div>
 	</section>
 

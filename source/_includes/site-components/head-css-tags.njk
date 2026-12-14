@@ -6,8 +6,12 @@
 	{% set css %}
 	{# Custom site styles #}
 	{% include "source/_includes/partial-css/styles.css" %}
-	{# Page-specific styles: set `pageStyles: about.css` in a page's front matter #}
-	{% if pageStyles %}{% include "source/_includes/partial-css/" + pageStyles %}{% endif %}
+	{# Page-specific styles from source/_includes/partial-css/, set in a page's front matter:
+	   `pageStyles: about.css`, or a list: `pageStyles: [about.css, home.css]` #}
+	{% if pageStyles %}
+		{% set styleFiles = [pageStyles] if pageStyles is string else pageStyles %}
+		{% for styleFile in styleFiles %}{% include "source/_includes/partial-css/" + styleFile %}{% endfor %}
+	{% endif %}
 	{% endset %}
 	{{ css | minifyCSS | safe }}
 </style>

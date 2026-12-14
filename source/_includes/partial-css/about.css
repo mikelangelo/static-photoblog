@@ -145,16 +145,36 @@
 	gap: .75rem;
 }
 
+/* Variant for photos whose subject is on the left: text and shading move to the right */
+.about-hero--text-right .about-hero-content{
+	margin-left: auto;
+	margin-right: max(1.5rem, calc((100vw - 1320px) / 2));
+}
+.about-hero--text-right::after{
+	background: linear-gradient(270deg, rgba(20,20,20,.92) 0%, rgba(20,20,20,.75) 45%, rgba(20,20,20,.1) 100%);
+}
+
+/* Phones: photo on top, uncovered, with the text below on the dark background */
 @media (max-width: 767.98px){
-	.about-hero::after{
-		background: linear-gradient(0deg, rgba(20,20,20,.95) 0%, rgba(20,20,20,.8) 60%, rgba(20,20,20,.45) 100%);
-	}
 	.about-hero{
-		align-items: flex-end;
+		display: block;
+		min-height: 0;
 	}
-	.about-hero-content{
-		padding: 8rem 1.25rem 2.5rem;
+	.about-hero-img{
+		position: static;
+		display: block;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		object-position: 20% center;
+	}
+	.about-hero::after{
+		display: none;
+	}
+	.about-hero-content,
+	.about-hero--text-right .about-hero-content{
+		padding: 1.75rem 1.25rem 2.5rem;
 		margin-left: 0;
+		margin-right: 0;
 	}
 }
 

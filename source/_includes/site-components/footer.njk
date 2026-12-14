@@ -4,15 +4,18 @@
 			<div>
 				<p class="site-footer-brand">Mikelangelo Photography</p>
 				<p>Dirt track and motorsports photography in North Texas.</p>
-				<p><a href="mailto:mike@mikelangelo.com"><i class="bi bi-envelope" aria-hidden="true"></i>mike@mikelangelo.com</a></p>
+				<p><a href="{{ metadata.messengerUrl }}"><i class="bi bi-messenger" aria-hidden="true"></i>Message me on Facebook</a></p>
+				<p class="site-footer-email"><i class="bi bi-envelope" aria-hidden="true"></i>{% include "source/_includes/site-components/contact-email.njk" %}</p>
 			</div>
 
 			<nav aria-labelledby="footer-explore">
 				<h2 id="footer-explore" class="site-footer-heading">Explore</h2>
 				<ul>
 					<li><a href="/">Home</a></li>
+					{# Hidden until there are more posts.
 					<li><a href="/photoblog/">Photoblog</a></li>
 					{% if collections.articles and collections.articles.length %}<li><a href="/articles/">Articles</a></li>{% endif %}
+					#}
 					<li><a href="/about/">About</a></li>
 					<li><a href="/connect/">Contact</a></li>
 				</ul>

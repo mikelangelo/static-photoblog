@@ -541,18 +541,22 @@ a.photoblog-card{
 	margin-top: 2.5rem;
 }
 
-.article-summary{
-	max-width: 70ch;
-	margin: 0 auto 2rem;
+.article-card-placeholder{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	border-radius: 6px;
+	margin-bottom: .5rem;
+	background-color: var(--primary-warm-gray);
+	color: var(--pastel-orange);
+	font-size: 2.5rem;
 }
-.article-summary h2 a{
-	color: var(--dark-gray-text);
-	text-decoration: none;
-}
-.article-summary h2 a:hover,
-.article-summary h2 a:focus-visible{
-	color: var(--ada-orange);
-	text-decoration: underline;
+.article-card-description{
+	display: block;
+	margin-top: .35rem;
+	font-size: .95rem;
 }
 
 #main-content:focus{
@@ -582,4 +586,57 @@ a.photoblog-card{
 }
 .contact-list strong{
 	color: var(--dark-gray-text);
+}
+
+/* ---------- Copyable email ---------- */
+
+.copy-email{
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem;
+}
+.copy-email-address{
+	user-select: all;
+	overflow-wrap: anywhere;
+}
+.copy-email-btn{
+	display: inline-flex;
+	align-items: center;
+	gap: .3rem;
+	padding: .15rem .55rem;
+	font-size: .8rem;
+	line-height: 1.4;
+	color: inherit;
+	background: transparent;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	cursor: pointer;
+}
+.copy-email-btn:hover{
+	background-color: rgba(127, 127, 127, .15);
+}
+.copy-email-btn:focus-visible{
+	outline: 3px solid var(--primary-orange);
+	outline-offset: 2px;
+}
+.site-footer-email{
+	display: flex;
+	align-items: flex-start;
+	gap: .5rem;
+}
+.site-footer-email > .bi{
+	margin-top: .2rem;
+}
+.about-cta-email{
+	margin-top: 1.25rem;
+	margin-bottom: 0;
+}
+.copy-email-btn i,
+.contact-list .copy-email-btn i,
+.site-footer .copy-email-btn i{
+	font-size: .85rem;
+	margin: 0;
+	width: auto;
+	color: inherit;
 }

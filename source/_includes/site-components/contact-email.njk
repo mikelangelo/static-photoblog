@@ -1,0 +1,2 @@
+{#- Email shown as text with a Copy button (no mailto: link, which opens a desktop mail app). -#}
+<span class="copy-email"><span class="copy-email-address">{{ metadata.email }}</span><button type="button" class="copy-email-btn" data-copy="{{ metadata.email }}" aria-label="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i><span class="copy-email-label">Copy</span></button><span class="visually-hidden" role="status"></span></span>
